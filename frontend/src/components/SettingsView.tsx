@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { AnimatePresence, m } from 'motion/react';
-import { Check, ExternalLink, Heart, Plus, Power, RefreshCw, X } from 'lucide-react';
+import { Check, ExternalLink, Heart, Plus, Power, RefreshCw, Snowflake, Sparkles, X } from 'lucide-react';
 import { useTranslation } from '../i18n';
 import { updateConfigs, restartServer, setCheckLevel, type AppConfig, type CheckLevel, type PollingState, type RestartState } from '../api';
 import type { Attention } from '../navigation';
@@ -23,6 +23,8 @@ import GithubIcon from '../ui/GithubIcon';
 import { inputClass } from '../ui/styles';
 
 interface SettingsViewProps {
+  winter: boolean;
+  onWinterChange: (enabled: boolean) => void;
   version: string | undefined;
   pollingState: PollingState | null;
   onPollingStateChange: (state: PollingState) => void;
@@ -41,6 +43,8 @@ interface SettingsViewProps {
 type ActionState = 'idle' | 'busy' | 'done' | 'failed';
 
 export default function SettingsView({
+  winter,
+  onWinterChange,
   version,
   pollingState,
   onPollingStateChange,
@@ -81,9 +85,30 @@ export default function SettingsView({
     return !(config.sources || []).includes(newSource) && isValidSource(newSource);
   }, [newSource, config]);
 
+  const winterSettings = (
+    <section data-snow="card" className="rounded-lg border border-line bg-surface px-5 py-3 shadow-xs sm:px-6">
+      <Switch
+        label={<span className="flex items-center gap-2"><Snowflake className="size-4 text-accent-text" aria-hidden="true" />{t('winter.title')}</span>}
+        description={t('winter.description')}
+        checked={winter}
+        onChange={onWinterChange}
+      />
+      {winter && (
+        <div className="mt-2 flex flex-col gap-3 border-t border-line pt-3 sm:flex-row sm:items-center">
+          <p className="flex-1 text-sm text-fg-2">{t('winter.hint')}</p>
+          <Button icon={<Sparkles className="size-4" aria-hidden="true" />}
+            onClick={() => window.dispatchEvent(new Event('wl-fireworks'))}>
+            {t('winter.preview')}
+          </Button>
+        </div>
+      )}
+    </section>
+  );
+
   if (!config) {
     return (
-      <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-6 sm:px-8 sm:py-10" aria-busy="true" aria-label={t('settings.loading')}>
+      <div className="mx-auto w-full max-w-3xl space-y-4 overflow-y-auto px-4 py-6 sm:px-8 sm:py-10" aria-busy="true" aria-label={t('settings.loading')}>
+        {winterSettings}
         <Skeleton className="h-9 w-48" />
         {Array.from({ length: 3 }, (_, i) => <Skeleton key={i} className="h-48 rounded-lg" />)}
       </div>
@@ -188,6 +213,7 @@ export default function SettingsView({
           </div>
 
           <div className="mt-6 space-y-4">
+            {winterSettings}
             <Card title={t('settings.general')} className="animate-enter" style={cardDelay(0)}>
               <div className="grid gap-5 md:grid-cols-2">
                 <Field

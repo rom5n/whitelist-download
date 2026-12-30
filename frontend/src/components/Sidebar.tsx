@@ -170,6 +170,7 @@ export default function Sidebar({
       {/* The whole subscription (or the whole country) */}
       <button
         type="button"
+          data-snow="button"
         onClick={() => onConfigSelect(null)}
         aria-current={aggregateActive ? 'true' : undefined}
         className={`group relative mx-2 mb-2 flex h-[4.5rem] shrink-0 items-center gap-3 rounded-lg px-3 text-left cursor-pointer transition-colors duration-150

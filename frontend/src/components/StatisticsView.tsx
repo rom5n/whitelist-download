@@ -21,6 +21,7 @@ const ANIMATED_BARS = 12;
 function Tile({ icon, label, children, delay, className = '' }: { icon: ReactNode; label: string; children: ReactNode; delay: number; className?: string }) {
   return (
     <div
+      data-snow="card"
       className={`rounded-lg border border-line bg-surface p-5 shadow-xs animate-enter ${className}`}
       style={{ animationDelay: `${delay}ms` }}
     >
@@ -39,7 +40,7 @@ const CountryChart = memo(function CountryChart({ byCountry }: { byCountry: [str
   const max = byCountry.length ? byCountry[0][1] : 0;
 
   return (
-    <section className="mt-6 rounded-lg border border-line bg-surface shadow-xs animate-enter [animation-delay:200ms]">
+    <section data-snow="card" className="mt-6 rounded-lg border border-line bg-surface shadow-xs animate-enter [animation-delay:200ms]">
       <h2 className="px-5 pt-5 text-base font-semibold text-fg sm:px-6 sm:pt-6">{t('statsView.byCountry')}</h2>
       {byCountry.length === 0 ? (
         <p className="px-5 pb-6 pt-2 text-sm text-fg-3 sm:px-6">{t('statsView.noData')}</p>

@@ -123,6 +123,29 @@
   --animate-flash: flash 600ms linear both;
 }
 
+:root {
+  --snow-white: #fcfeff;
+  --snow-ice: #c9e8ff;
+  --snow-shadow: #7aa4d3;
+  --snow-frost: #a1dcff;
+  --snow-flake: #e2f5ff;
+  --snow-coal: #192941;
+  --snow-twig: #955938;
+  --snow-carrot: #ff802a;
+  --snow-scarf: #d72e50;
+  --snow-wire: #52657b;
+  --snow-berry: #ff5775;
+  --snow-honey: #ffcc58;
+  --snow-mint: #4de6b2;
+  --snow-blue: #51baff;
+  --snow-lilac: #c48aff;
+}
+
+.light {
+  --snow-flake: #598ec7;
+  --snow-frost: #508ace;
+}
+
 :root,
 .dark {
   color-scheme: dark;

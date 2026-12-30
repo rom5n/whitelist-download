@@ -38,6 +38,7 @@ export default function Button({
 }: ButtonProps) {
   return (
     <button
+      data-snow={variant === 'ghost' ? undefined : 'button'}
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}

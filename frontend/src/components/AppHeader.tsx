@@ -12,6 +12,7 @@ import GithubIcon from '../ui/GithubIcon';
 import { NavTabs } from './NavTabs';
 
 interface AppHeaderProps {
+  winter: boolean;
   mode: Mode;
   onNavigate: (mode: Mode) => void;
   updaterState: UpdaterState | null;
@@ -115,7 +116,7 @@ function UpdatePill({ state, onOpen }: { state: UpdaterState; onOpen: () => void
   }
 }
 
-export default memo(function AppHeader({ mode, onNavigate, updaterState, paused, onResume, settingsAttention, githubStars }: AppHeaderProps) {
+export default memo(function AppHeader({ winter, mode, onNavigate, updaterState, paused, onResume, settingsAttention, githubStars }: AppHeaderProps) {
   const { t, language, setLanguage } = useTranslation();
   const { theme, toggleTheme } = useTheme();
 
@@ -129,7 +130,19 @@ export default memo(function AppHeader({ mode, onNavigate, updaterState, paused,
         className="press flex h-11 shrink-0 items-center gap-2.5 rounded-md pr-2 cursor-pointer"
         aria-label={t('header.title')}
       >
-        <img src="/favicon.png" alt="" width={28} height={28} className="size-7" />
+        <span className="relative size-7">
+          <img src="/favicon.png" alt="" width={28} height={28} className="size-7" />
+          {winter && (
+            <svg aria-hidden="true" viewBox="0 0 30 22" className="pointer-events-none absolute -left-1 -top-2 w-7 -rotate-[18deg]">
+              <path fill="var(--snow-scarf)" d="M7 16Q6 10 4 12C4 3 12 0 17 3Q22 5 26 16Z" />
+              <path fill="var(--snow-berry)" d="M9 14Q9 4 16 4Q11 7 12 14Z" />
+              <g fill="var(--snow-white)" stroke="var(--snow-ice)" strokeWidth="1">
+                <path d="M6 15Q16 12 27 15Q30 17 27 20Q16 18 6 20Q3 18 6 15Z" />
+                <circle cx="4" cy="12" r="3.3" />
+              </g>
+            </svg>
+          )}
+        </span>
         <span className="hidden text-base font-semibold tracking-tight text-fg lg:inline">{t('header.title')}</span>
       </button>
 

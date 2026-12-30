@@ -32,7 +32,7 @@ interface DetailsViewProps {
  */
 function Porthole({ value, label, flash }: { value: string; label: string; flash: boolean }) {
   return (
-    <div className="relative mx-auto h-fit rounded-porthole bg-raised p-1.5 shadow-[inset_0_0_0_1px_var(--line)] md:mx-0 md:self-start">
+    <div data-snow="qr" className="relative mx-auto h-fit rounded-porthole bg-raised p-1.5 shadow-[inset_0_0_0_1px_var(--line)] lg:mx-0 lg:self-start">
       {flash && (
         <span
           aria-hidden="true"
@@ -54,7 +54,7 @@ function Porthole({ value, label, flash }: { value: string; label: string; flash
 /** The QR code next to the link and its actions. */
 const ShareCard = memo(function ShareCard({ value, label, qrLabel, flash = false, children }: { value: string; label: string; qrLabel: string; flash?: boolean; children?: ReactNode }) {
   return (
-    <section className="grid gap-6 rounded-lg border border-line bg-surface p-5 shadow-sm sm:p-6 md:grid-cols-[auto_minmax(0,1fr)]">
+    <section data-snow="card" className="grid gap-6 rounded-lg border border-line bg-surface p-5 shadow-sm sm:p-6 lg:grid-cols-[auto_minmax(0,1fr)]">
       <Porthole value={value} label={qrLabel} flash={flash} />
 
       <div className="flex min-w-0 flex-col gap-3">
@@ -200,7 +200,7 @@ export default memo(function DetailsView({
 
             <ShareCard value={activeConfig} label={t('details.configLink')} qrLabel={t('details.qr')} flash />
 
-            <section className="mt-6 rounded-lg border border-line bg-surface shadow-xs">
+            <section data-snow="card" className="mt-6 rounded-lg border border-line bg-surface shadow-xs">
               <dl className="grid grid-cols-2 divide-line max-sm:divide-y sm:grid-cols-[1fr_1fr_2fr] sm:divide-x">
                 <div className="p-4 sm:p-5">
                   <dt className="text-xs text-fg-3">{t('details.protocol')}</dt>

@@ -126,7 +126,7 @@ export default function LogsView() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col px-4 py-6 sm:px-8 sm:py-8">
-      <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-line bg-sunken shadow-xs">
+      <div data-snow="card" className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-line bg-sunken shadow-xs">
         {loading ? (
           <div className="space-y-3 p-4" aria-busy="true" aria-label={t('logs.loading')}>
             {Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="h-3" />)}

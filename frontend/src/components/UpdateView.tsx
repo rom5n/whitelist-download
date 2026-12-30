@@ -41,7 +41,7 @@ export default function UpdateView({ updaterState }: { updaterState: UpdaterStat
   return (
     <div className="flex-1 overflow-y-auto">
       <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-8 sm:py-10">
-        <section className="rounded-lg border border-line bg-surface shadow-sm">
+        <section data-snow="card" className="rounded-lg border border-line bg-surface shadow-sm">
           <header className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div className="min-w-0">
               <h1 className="text-xl font-semibold text-fg">{updaterState.title || 'Whitelist Download'}</h1>

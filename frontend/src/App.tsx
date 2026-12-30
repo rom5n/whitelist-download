@@ -17,6 +17,7 @@ import Spinner from './ui/Spinner';
 
 // Release notes need a markdown renderer; it is loaded only when the update view is opened
 const UpdateView = lazy(() => import('./components/UpdateView'));
+const WinterScene = lazy(() => import('./winter/WinterScene'));
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -80,6 +81,11 @@ export default function App() {
   const { t } = useTranslation();
 
   const [mode, setMode] = useState<Mode>('details');
+  const [winter, setWinter] = useState(() => localStorage.getItem('wl-winter') !== 'off');
+  const changeWinter = (enabled: boolean) => {
+    localStorage.setItem('wl-winter', enabled ? 'on' : 'off');
+    setWinter(enabled);
+  };
   const [mobileView, setMobileView] = useState<'sidebar' | 'content'>('sidebar');
 
   const [stats, setStats] = useState<Statistics | null>(null);
@@ -345,7 +351,14 @@ export default function App() {
         Skip to content
       </a>
 
+      {winter && (
+        <>
+          <div className="h-5 shrink-0" aria-hidden="true" />
+          <Suspense fallback={null}><WinterScene /></Suspense>
+        </>
+      )}
       <AppHeader
+        winter={winter}
         mode={mode}
         onNavigate={navigate}
         updaterState={updaterState}
@@ -385,6 +398,7 @@ export default function App() {
 
         <main
           id="main"
+          data-snow={mode === 'settings' ? 'off' : 'panel'}
           tabIndex={-1}
           className={`min-w-0 flex-1 flex-col overflow-hidden bg-bg outline-none md:mr-3 md:rounded-t-xl ${isDetails ? '' : 'md:ml-3'}
                       ${isDetails && mobileView === 'sidebar' ? 'hidden md:flex' : 'flex'}`}
@@ -410,6 +424,8 @@ export default function App() {
 
               {mode === 'settings' && (
                 <SettingsView
+                  winter={winter}
+                  onWinterChange={changeWinter}
                   version={stats?.version}
                   pollingState={pollingState}
                   onPollingStateChange={setPollingState}
@@ -435,6 +451,7 @@ export default function App() {
       </div>
 
       <BottomTabs mode={mode} onNavigate={navigate} attention={{ settings: settingsAttention }} />
+      {winter && <div className="h-4 shrink-0 touch-none" aria-hidden="true" />}
     </div>
   );
 }
